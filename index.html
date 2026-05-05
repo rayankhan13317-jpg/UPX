@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Urgent Parcel Xpress — Pakistan's fastest courier & cargo shipping service. Air, Road & Sea freight worldwide. Track your parcel instantly.">
+<meta name="keywords" content="courier Pakistan, cargo shipping, parcel delivery, UPX, Karachi courier, worldwide shipping">
+<meta property="og:title" content="Urgent Parcel Xpress — Fast & Reliable Shipping Worldwide">
+<meta property="og:description" content="Pakistan ki #1 express courier service — worldwide delivery by Air, Road & Sea.">
+<meta property="og:type" content="website">
+<title>Urgent Parcel Xpress — Fast & Reliable Shipping Worldwide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== ROOT & RESET ===== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#080c14;
+  --bg2:#0d1320;
+  --bg3:#121927;
+  --accent:#ff6b2b;
+  --accent2:#ff9d6b;
+  --blue:#1a6fff;
+  --blue2:#4d95ff;
+  --white:#f0f2ff;
+  --muted:rgba(240,242,255,0.5);
+  --border:rgba(240,242,255,0.08);
+  --border2:rgba(240,242,255,0.14);
+  --card:rgba(255,255,255,0.03);
+  --radius:16px;
+  --radius-sm:10px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  overflow-x:hidden;
+  line-height:1.6;
+  cursor:default;
+}
+a{text-decoration:none;color:inherit}
+img{max-width:100%}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px}
+
+/* ===== NOISE TEXTURE OVERLAY ===== */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:0.4;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 5%;
+  background:rgba(8,12,20,0.75);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+  transition:all 0.3s;
+}
+nav.scrolled{background:rgba(8,12,20,0.95);padding:0.8rem 5%}
+.nav-logo{
+  display:flex;align-items:center;gap:10px;
+}
+.logo-mark{
+  width:38px;height:38px;
+  background:var(--accent);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;
+  color:#fff;letter-spacing:-1px;
+  flex-shrink:0;
+}
+.logo-text{
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:1.05rem;letter-spacing:0.5px;
+}
+.logo-text span{color:var(--accent)}
+.nav-links{
+  display:flex;align-items:center;gap:2rem;list-style:none;
+}
+.nav-links a{
+  font-size:0.88rem;font-weight:500;letter-spacing:0.3px;
+  color:var(--muted);transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--white)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.btn-ghost{
+  background:transparent;border:1px solid var(--border2);
+  color:var(--white);padding:0.5rem 1.2rem;
+  font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:500;
+  border-radius:var(--radius-sm);cursor:pointer;transition:all 0.2s;
+}
+.btn-ghost:hover{background:var(--card);border-color:rgba(240,242,255,0.25)}
+.btn-primary{
+  background:var(--accent);border:none;
+  color:#fff;padding:0.55rem 1.3rem;
+  font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:500;
+  border-radius:var(--radius-sm);cursor:pointer;transition:all 0.25s;
+  box-shadow:0 4px 20px rgba(255,107,43,0.35);
+}
+.btn-primary:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 30px rgba(255,107,43,0.5);
+  background:#ff7d3f;
+}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--white);border-radius:1px;transition:all 0.3s}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;
+  position:relative;
+  display:flex;align-items:center;
+  padding:0 5%;
+  overflow:hidden;
+}
+
+/* Animated background blobs */
+.hero-blob{
+  position:absolute;border-radius:50%;
+  filter:blur(100px);pointer-events:none;
+  animation:blob-float var(--d,12s) ease-in-out infinite;
+}
+.blob1{width:500px;height:500px;background:rgba(255,107,43,0.12);top:-100px;right:-100px;--d:14s}
+.blob2{width:400px;height:400px;background:rgba(26,111,255,0.1);bottom:0;left:-150px;--d:10s;animation-delay:-5s}
+.blob3{width:300px;height:300px;background:rgba(255,107,43,0.07);top:50%;left:50%;--d:16s;animation-delay:-8s}
+@keyframes blob-float{
+  0%,100%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(30px,-20px) scale(1.05)}
+  66%{transform:translate(-20px,30px) scale(0.95)}
+}
+
+/* Grid pattern */
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--border) 1px,transparent 1px),
+    linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:80px 80px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 40%,transparent 100%);
+}
+
+.hero-inner{
+  position:relative;z-index:2;
+  max-width:700px;
+  padding-top:80px;
+  animation:hero-in 0.9s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes hero-in{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+
+.hero-chip{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,107,43,0.1);
+  border:1px solid rgba(255,107,43,0.25);
+  padding:0.35rem 0.9rem;border-radius:100px;
+  font-size:0.8rem;font-weight:500;letter-spacing:0.5px;
+  color:var(--accent2);margin-bottom:1.5rem;
+  animation:hero-in 0.9s cubic-bezier(0.16,1,0.3,1) 0.1s both;
+}
+.chip-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 8px var(--accent);
+  animation:pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot{0%,100%{box-shadow:0 0 4px var(--accent)}50%{box-shadow:0 0 12px var(--accent),0 0 20px rgba(255,107,43,0.4)}}
+
+.hero-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2.8rem,6.5vw,5.2rem);
+  font-weight:800;line-height:1.05;
+  letter-spacing:-2px;margin-bottom:1.3rem;
+  animation:hero-in 0.9s cubic-bezier(0.16,1,0.3,1) 0.15s both;
+}
+.hero-title .highlight{
+  color:var(--accent);
+  display:inline-block;
+  position:relative;
+}
+.hero-title .highlight::after{
+  content:'';position:absolute;left:0;bottom:-4px;
+  width:100%;height:3px;
+  background:linear-gradient(90deg,var(--accent),transparent);
+  border-radius:2px;
+}
+
+.hero-sub{
+  font-size:1.05rem;color:var(--muted);
+  max-width:520px;line-height:1.8;margin-bottom:2.5rem;
+  animation:hero-in 0.9s cubic-bezier(0.16,1,0.3,1) 0.2s both;
+}
+
+.hero-actions{
+  display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+  animation:hero-in 0.9s cubic-bezier(0.16,1,0.3,1) 0.25s both;
+}
+.hero-btn-main{
+  background:var(--accent);border:none;color:#fff;
+  padding:0.9rem 2rem;border-radius:var(--radius-sm);
+  font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:500;
+  cursor:pointer;transition:all 0.25s;
+  box-shadow:0 8px 32px rgba(255,107,43,0.4);
+  display:flex;align-items:center;gap:8px;
+}
+.hero-btn-main:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(255,107,43,0.5)}
+.hero-btn-sec{
+  background:transparent;border:1px solid var(--border2);color:var(--white);
+  padding:0.9rem 2rem;border-radius:var(--radius-sm);
+  font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:500;
+  cursor:pointer;transition:all 0.25s;
+  display:flex;align-items:center;gap:8px;
+}
+.hero-btn-sec:hover{background:var(--card);border-color:rgba(240,242,255,0.25);transform:translateY(-2px)}
+.btn-arrow{transition:transform 0.2s}
+.hero-btn-main:hover .btn-arrow{transform:translateX(4px)}
+.hero-btn-sec:hover .btn-arrow{transform:translateX(4px)}
+
+/* Hero right visual */
+.hero-visual{
+  position:absolute;right:3%;top:50%;transform:translateY(-50%);
+  width:clamp(300px,40vw,560px);
+  animation:hero-in 0.9s cubic-bezier(0.16,1,0.3,1) 0.3s both;
+  z-index:2;
+}
+.hero-card-main{
+  background:var(--bg3);
+  border:1px solid var(--border2);
+  border-radius:var(--radius);
+  padding:1.5rem;
+  position:relative;overflow:hidden;
+}
+.hero-card-main::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--blue),transparent);
+}
+.parcel-track-label{font-size:0.75rem;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-bottom:0.8rem}
+.parcel-id{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;letter-spacing:-0.5px;margin-bottom:1.2rem}
+.track-steps{display:flex;align-items:center;gap:0;margin-bottom:1.2rem}
+.track-step{
+  display:flex;flex-direction:column;align-items:center;flex:1;
+}
+.step-circle{
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.7rem;font-weight:600;
+  border:2px solid var(--border2);
+  color:var(--muted);position:relative;z-index:1;
+  transition:all 0.3s;
+}
+.step-circle.done{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 12px rgba(255,107,43,0.5)}
+.step-circle.active{background:var(--bg3);border-color:var(--accent);color:var(--accent);animation:pulse-step 1.5s ease-in-out infinite}
+@keyframes pulse-step{0%,100%{box-shadow:0 0 0 0 rgba(255,107,43,0.4)}50%{box-shadow:0 0 0 6px rgba(255,107,43,0)}}
+.step-line{flex:1;height:2px;background:var(--border2);margin:0 -2px;position:relative;top:-10px}
+.step-line.done{background:var(--accent)}
+.step-label{font-size:0.68rem;color:var(--muted);margin-top:6px;text-align:center}
+.step-label.active{color:var(--accent)}
+.track-info-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0.7rem 0.9rem;background:rgba(255,107,43,0.07);
+  border-radius:var(--radius-sm);border:1px solid rgba(255,107,43,0.15);
+}
+.track-eta{font-size:0.75rem;color:var(--muted)}
+.track-eta strong{display:block;color:var(--white);font-size:0.95rem;margin-top:2px}
+.track-badge{
+  background:rgba(26,111,255,0.1);border:1px solid rgba(26,111,255,0.25);
+  color:var(--blue2);font-size:0.75rem;font-weight:500;
+  padding:0.3rem 0.7rem;border-radius:100px;
+}
+/* Floating mini cards */
+.hero-float-card{
+  position:absolute;
+  background:var(--bg3);border:1px solid var(--border2);
+  border-radius:var(--radius-sm);padding:0.7rem 1rem;
+  font-size:0.8rem;white-space:nowrap;
+  animation:float-card var(--fd,4s) ease-in-out infinite;
+}
+.hero-float-card1{top:-40px;right:20px;--fd:4s}
+.hero-float-card2{bottom:-30px;left:0px;--fd:5s;animation-delay:-2s}
+@keyframes float-card{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+.float-num{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:var(--accent)}
+.float-lbl{color:var(--muted);font-size:0.72rem;margin-top:1px}
+
+/* Hero stats row */
+.hero-stats{
+  display:flex;gap:2rem;flex-wrap:wrap;margin-top:2.5rem;
+  animation:hero-in 0.9s cubic-bezier(0.16,1,0.3,1) 0.35s both;
+}
+.hero-stat{}
+.hero-stat-num{
+  font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;
+  color:var(--white);
+}
+.hero-stat-lbl{font-size:0.78rem;color:var(--muted);margin-top:1px}
+
+/* ===== MARQUEE STRIP ===== */
+.marquee-strip{
+  background:var(--accent);padding:0.6rem 0;overflow:hidden;
+  position:relative;z-index:2;
+}
+.marquee-inner{
+  display:flex;gap:3rem;white-space:nowrap;
+  animation:marquee 20s linear infinite;
+}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-item{
+  font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:600;
+  letter-spacing:1px;color:#fff;display:flex;align-items:center;gap:10px;
+}
+.marquee-sep{opacity:0.5;font-size:1rem}
+
+/* ===== SECTION BASE ===== */
+.section{padding:6rem 5%}
+.section-tag{
+  display:inline-block;
+  font-size:0.75rem;font-weight:500;letter-spacing:2px;
+  text-transform:uppercase;color:var(--accent);margin-bottom:0.8rem;
+}
+.section-title{
+  font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);
+  font-weight:700;letter-spacing:-1px;margin-bottom:1rem;line-height:1.15;
+}
+.section-sub{color:var(--muted);font-size:1rem;max-width:480px;line-height:1.8}
+.text-center{text-align:center}
+.text-center .section-sub{margin:0 auto}
+
+/* ===== SERVICES ===== */
+.services-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;margin-top:3rem;
+}
+.service-item{
+  background:var(--bg2);padding:2rem 1.8rem;
+  transition:background 0.3s;cursor:default;
+  position:relative;overflow:hidden;
+}
+.service-item::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:0;
+  background:linear-gradient(0deg,rgba(255,107,43,0.06),transparent);
+  transition:height 0.4s;
+}
+.service-item:hover{background:var(--bg3)}
+.service-item:hover::before{height:100%}
+.service-icon-wrap{
+  width:48px;height:48px;border-radius:12px;
+  background:rgba(255,107,43,0.1);border:1px solid rgba(255,107,43,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;margin-bottom:1.2rem;
+  transition:all 0.3s;
+}
+.service-item:hover .service-icon-wrap{
+  background:rgba(255,107,43,0.18);
+  box-shadow:0 0 20px rgba(255,107,43,0.2);
+}
+.service-name{
+  font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;
+  margin-bottom:0.6rem;
+}
+.service-desc{font-size:0.88rem;color:var(--muted);line-height:1.7;margin-bottom:1rem}
+.service-link{
+  font-size:0.82rem;font-weight:500;color:var(--accent);
+  display:inline-flex;align-items:center;gap:6px;
+  transition:gap 0.2s;
+}
+.service-item:hover .service-link{gap:10px}
+
+/* ===== TRACK SECTION ===== */
+.track-section{
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.track-inner{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:center;
+  max-width:1100px;margin:0 auto;
+}
+.track-form-card{
+  background:var(--bg3);
+  border:1px solid var(--border2);
+  border-radius:var(--radius);
+  padding:2rem;
+  position:relative;overflow:hidden;
+}
+.track-form-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--blue),transparent);
+}
+.form-title{
+  font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;
+  margin-bottom:1.5rem;
+}
+.form-group{margin-bottom:1rem}
+.form-group label{
+  display:block;font-size:0.75rem;letter-spacing:0.8px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;font-weight:500;
+}
+.form-group input, .form-group select{
+  width:100%;background:var(--bg2);
+  border:1px solid var(--border2);border-radius:var(--radius-sm);
+  color:var(--white);padding:0.75rem 1rem;
+  font-family:'DM Sans',sans-serif;font-size:0.95rem;
+  outline:none;transition:border-color 0.2s;
+}
+.form-group input:focus, .form-group select:focus{border-color:rgba(255,107,43,0.5)}
+.form-group input::placeholder{color:rgba(240,242,255,0.25)}
+.form-group select option{background:var(--bg2)}
+.track-btn{
+  width:100%;background:var(--accent);border:none;
+  color:#fff;padding:0.9rem;border-radius:var(--radius-sm);
+  font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:500;
+  cursor:pointer;transition:all 0.25s;margin-top:0.5rem;
+  box-shadow:0 8px 24px rgba(255,107,43,0.35);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.track-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(255,107,43,0.5)}
+
+/* Track timeline */
+.track-timeline{margin-top:1.5rem}
+.timeline-title{font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;font-weight:500}
+.tl-item{
+  display:flex;gap:12px;padding-bottom:1rem;
+  position:relative;
+}
+.tl-item:not(:last-child)::after{
+  content:'';position:absolute;left:11px;top:24px;bottom:0;
+  width:1px;background:var(--border);
+}
+.tl-dot{
+  width:24px;height:24px;border-radius:50%;
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-size:0.65rem;font-weight:600;
+}
+.tl-dot.done{background:rgba(255,107,43,0.2);border:1.5px solid var(--accent);color:var(--accent)}
+.tl-dot.active{background:var(--accent);border:1.5px solid var(--accent);color:#fff;box-shadow:0 0 12px rgba(255,107,43,0.5);animation:pulse-step 1.5s infinite}
+.tl-dot.pending{background:var(--card);border:1.5px solid var(--border2);color:var(--muted)}
+.tl-text{flex:1}
+.tl-event{font-size:0.88rem;font-weight:500;color:var(--white);margin-bottom:2px}
+.tl-time{font-size:0.75rem;color:var(--muted)}
+.tl-event.muted{color:var(--muted)}
+
+/* ===== WHY UPX ===== */
+.why-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:1.5rem;margin-top:3rem;
+}
+.why-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.5rem;
+  transition:all 0.3s;
+}
+.why-card:hover{
+  background:var(--bg3);border-color:var(--border2);
+  transform:translateY(-4px);
+}
+.why-num{
+  font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;
+  color:transparent;-webkit-text-stroke:1.5px rgba(255,107,43,0.3);
+  line-height:1;margin-bottom:0.8rem;
+}
+.why-title{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;margin-bottom:0.4rem;color:var(--white)}
+.why-desc{font-size:0.82rem;color:var(--muted);line-height:1.7}
+
+/* ===== DESTINATIONS ===== */
+.dest-section{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.dest-grid{
+  display:flex;flex-wrap:wrap;gap:10px;margin-top:2rem;
+}
+.dest-tag{
+  display:flex;align-items:center;gap:8px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:100px;padding:0.5rem 1rem;
+  font-size:0.88rem;color:var(--muted);
+  transition:all 0.2s;cursor:default;
+}
+.dest-tag:hover{
+  background:rgba(255,107,43,0.08);
+  border-color:rgba(255,107,43,0.25);color:var(--white);
+}
+.dest-flag{font-size:1rem}
+.dest-popular{
+  background:rgba(255,107,43,0.1);border-color:rgba(255,107,43,0.25);
+  color:var(--accent2);
+}
+
+/* ===== TESTIMONIALS ===== */
+.reviews-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;margin-top:3rem;
+}
+.review-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.5rem;
+  transition:all 0.3s;
+}
+.review-card:hover{border-color:var(--border2);transform:translateY(-3px)}
+.review-stars{color:var(--accent);font-size:0.85rem;margin-bottom:0.8rem;letter-spacing:2px}
+.review-text{font-size:0.9rem;color:rgba(240,242,255,0.75);line-height:1.8;margin-bottom:1rem;font-style:italic}
+.reviewer{display:flex;align-items:center;gap:10px}
+.reviewer-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--bg3);border:1.5px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:700;color:var(--accent);
+  flex-shrink:0;
+}
+.reviewer-name{font-size:0.88rem;font-weight:500}
+.reviewer-city{font-size:0.75rem;color:var(--muted)}
+
+/* ===== PRICING ===== */
+.pricing-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1.5rem;margin-top:3rem;align-items:start;
+}
+.price-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.8rem;
+  transition:all 0.3s;position:relative;overflow:hidden;
+}
+.price-card.featured{
+  background:var(--bg3);
+  border-color:rgba(255,107,43,0.4);
+  box-shadow:0 0 40px rgba(255,107,43,0.1);
+}
+.price-card.featured::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--blue));
+}
+.featured-badge{
+  display:inline-block;background:rgba(255,107,43,0.15);
+  border:1px solid rgba(255,107,43,0.3);color:var(--accent);
+  font-size:0.7rem;font-weight:600;letter-spacing:1px;
+  text-transform:uppercase;padding:0.25rem 0.6rem;border-radius:100px;
+  margin-bottom:1rem;
+}
+.price-plan{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:0.3rem}
+.price-desc{font-size:0.82rem;color:var(--muted);margin-bottom:1.2rem}
+.price-amount{
+  font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;
+  margin-bottom:1.5rem;
+}
+.price-amount span{font-size:1rem;font-weight:400;color:var(--muted)}
+.price-features{list-style:none;margin-bottom:1.5rem}
+.price-features li{
+  font-size:0.85rem;color:rgba(240,242,255,0.7);
+  padding:0.4rem 0;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:8px;
+}
+.price-features li::before{content:'✓';color:var(--accent);font-weight:700;font-size:0.8rem}
+.price-btn{
+  width:100%;padding:0.8rem;border-radius:var(--radius-sm);
+  font-family:'DM Sans',sans-serif;font-size:0.92rem;font-weight:500;
+  cursor:pointer;transition:all 0.25s;border:1px solid var(--border2);
+  background:transparent;color:var(--white);
+}
+.price-btn:hover{background:var(--card)}
+.price-btn.featured-btn{
+  background:var(--accent);border-color:transparent;color:#fff;
+  box-shadow:0 8px 24px rgba(255,107,43,0.35);
+}
+.price-btn.featured-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(255,107,43,0.5)}
+
+/* ===== CTA SECTION ===== */
+.cta-section{
+  padding:6rem 5%;
+  position:relative;overflow:hidden;
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+}
+.cta-blob{
+  position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none;
+}
+.cta-blob1{width:400px;height:400px;background:rgba(255,107,43,0.08);top:-100px;right:-100px}
+.cta-blob2{width:300px;height:300px;background:rgba(26,111,255,0.08);bottom:-100px;left:0}
+.cta-inner{
+  position:relative;z-index:1;
+  text-align:center;max-width:600px;margin:0 auto;
+}
+.cta-title{
+  font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3.2rem);
+  font-weight:800;letter-spacing:-1.5px;margin-bottom:1rem;line-height:1.1;
+}
+.cta-sub{color:var(--muted);font-size:1rem;margin-bottom:2rem;line-height:1.7}
+.cta-actions{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.cta-whatsapp{
+  display:flex;align-items:center;gap:8px;
+  background:#25D366;border:none;color:#fff;
+  padding:0.9rem 1.8rem;border-radius:var(--radius-sm);
+  font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:500;
+  cursor:pointer;transition:all 0.25s;
+  box-shadow:0 8px 24px rgba(37,211,102,0.3);
+}
+.cta-whatsapp:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(37,211,102,0.45)}
+.cta-call{
+  display:flex;align-items:center;gap:8px;
+  background:transparent;border:1px solid var(--border2);color:var(--white);
+  padding:0.9rem 1.8rem;border-radius:var(--radius-sm);
+  font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:500;
+  cursor:pointer;transition:all 0.25s;
+}
+.cta-call:hover{background:var(--card);transform:translateY(-2px)}
+
+/* ===== CONTACT ===== */
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:3rem;align-items:start;
+}
+.contact-info{padding-top:0.5rem}
+.contact-item{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:1rem;background:var(--card);
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  margin-bottom:1rem;transition:all 0.2s;
+}
+.contact-item:hover{background:var(--bg3);border-color:var(--border2)}
+.contact-icon{
+  width:40px;height:40px;flex-shrink:0;
+  background:rgba(255,107,43,0.1);border:1px solid rgba(255,107,43,0.2);
+  border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+}
+.contact-label{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted);margin-bottom:3px;font-weight:500}
+.contact-value{font-size:0.95rem;font-weight:500;color:var(--white)}
+.contact-form-card{
+  background:var(--bg3);border:1px solid var(--border2);
+  border-radius:var(--radius);padding:2rem;position:relative;overflow:hidden;
+}
+.contact-form-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--blue),var(--accent),transparent);
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.submit-btn{
+  width:100%;background:var(--accent);border:none;color:#fff;
+  padding:0.9rem;border-radius:var(--radius-sm);
+  font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:500;
+  cursor:pointer;transition:all 0.25s;margin-top:0.5rem;
+  box-shadow:0 8px 24px rgba(255,107,43,0.35);
+}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(255,107,43,0.5)}
+
+/* ===== FOOTER ===== */
+footer{
+  background:var(--bg);
+  border-top:1px solid var(--border);
+  padding:4rem 5% 2rem;
+}
+.footer-grid{
+  display:grid;grid-template-columns:2.5fr 1fr 1fr 1fr;
+  gap:3rem;margin-bottom:3rem;
+}
+.footer-brand{}
+.footer-logo{
+  display:flex;align-items:center;gap:10px;margin-bottom:1rem;
+}
+.footer-tagline{font-size:0.88rem;color:var(--muted);line-height:1.8;max-width:280px;margin-bottom:1.5rem}
+.footer-social{display:flex;gap:10px}
+.social-btn{
+  width:36px;height:36px;border-radius:9px;
+  background:var(--card);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.9rem;transition:all 0.2s;cursor:pointer;
+}
+.social-btn:hover{background:rgba(255,107,43,0.1);border-color:rgba(255,107,43,0.3)}
+.footer-col-title{
+  font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;color:var(--white);
+  margin-bottom:1.2rem;
+}
+.footer-links{list-style:none}
+.footer-links li{margin-bottom:0.6rem}
+.footer-links a{
+  font-size:0.85rem;color:var(--muted);transition:color 0.2s;
+  display:flex;align-items:center;gap:6px;
+}
+.footer-links a:hover{color:var(--white)}
+.footer-bottom{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+  padding-top:2rem;border-top:1px solid var(--border);
+  font-size:0.8rem;color:var(--muted);
+}
+.footer-bottom-links{display:flex;gap:1.5rem}
+.footer-bottom-links a{color:var(--muted);transition:color 0.2s}
+.footer-bottom-links a:hover{color:var(--white)}
+.made-with{display:flex;align-items:center;gap:4px}
+.made-with span{color:var(--accent)}
+
+/* ===== MOBILE MENU ===== */
+.mobile-menu{
+  display:none;position:fixed;top:0;left:0;right:0;bottom:0;
+  background:rgba(8,12,20,0.98);z-index:999;
+  flex-direction:column;align-items:center;justify-content:center;gap:2rem;
+  backdrop-filter:blur(20px);
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:700;
+  color:var(--white);letter-spacing:-0.5px;transition:color 0.2s;
+}
+.mobile-menu a:hover{color:var(--accent)}
+.mobile-close{
+  position:absolute;top:1.5rem;right:5%;
+  background:var(--card);border:1px solid var(--border2);
+  color:var(--white);padding:0.6rem 0.9rem;border-radius:var(--radius-sm);
+  font-size:1.2rem;cursor:pointer;
+}
+
+/* ===== REVEAL ANIMATION ===== */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .hero-visual{display:none}
+  .hero-inner{max-width:100%}
+  .track-inner{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  nav{padding:1rem 5%}
+  .nav-links,.nav-actions{display:none}
+  .hamburger{display:flex}
+  .hero{padding-top:80px}
+  .section{padding:4rem 5%}
+  .form-row{grid-template-columns:1fr}
+  .hero-stats{gap:1.5rem}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .footer-bottom-links{justify-content:center}
+  .services-grid{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="closeMobileMenu()">✕</button>
+  <a href="#services" onclick="closeMobileMenu()">Services</a>
+  <a href="#track" onclick="closeMobileMenu()">Track</a>
+  <a href="#destinations" onclick="closeMobileMenu()">Destinations</a>
+  <a href="#pricing" onclick="closeMobileMenu()">Pricing</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="logo-mark">UPX</div>
+    <div class="logo-text">Urgent Parcel <span>Xpress</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#track">Track Parcel</a></li>
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-ghost" onclick="document.getElementById('track').scrollIntoView({behavior:'smooth'})">Track Package</button>
+    <button class="btn-primary" onclick="window.open('https://wa.me/923001234567','_blank')">WhatsApp Us</button>
+  </div>
+  <div class="hamburger" onclick="openMobileMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-blob blob1"></div>
+  <div class="hero-blob blob2"></div>
+  <div class="hero-blob blob3"></div>
+
+  <div class="hero-inner">
+    <div class="hero-chip">
+      <div class="chip-dot"></div>
+      Pakistan's #1 Express Courier
+    </div>
+    <h1 class="hero-title">
+      Deliver Anything,<br>
+      <span class="highlight">Anywhere</span> in<br>
+      the World
+    </h1>
+    <p class="hero-sub">
+      Fast, secure aur affordable shipping — Air, Road & Sea freight worldwide.
+      180+ countries mein trusted delivery service.
+    </p>
+    <div class="hero-actions">
+      <button class="hero-btn-main" onclick="document.getElementById('track').scrollIntoView({behavior:'smooth'})">
+        Track Your Parcel
+        <span class="btn-arrow">→</span>
+      </button>
+      <button class="hero-btn-sec" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        Get a Quote
+        <span class="btn-arrow">→</span>
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num" data-target="180">0</div>
+        <div class="hero-stat-lbl">Countries Covered</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" data-target="50000" data-suffix="+" data-format="K">0</div>
+        <div class="hero-stat-lbl">Parcels Delivered</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" data-target="99" data-suffix="%">0</div>
+        <div class="hero-stat-lbl">On-Time Delivery</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" data-target="12">0</div>
+        <div class="hero-stat-lbl">Years of Service</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Right Visual -->
+  <div class="hero-visual">
+    <div style="position:relative">
+      <!-- Floating cards -->
+      <div class="hero-float-card hero-float-card1">
+        <div class="float-num">2.4 hrs</div>
+        <div class="float-lbl">Avg Pickup Time</div>
+      </div>
+      <div class="hero-float-card hero-float-card2">
+        <div class="float-num">⭐ 4.8/5</div>
+        <div class="float-lbl">Customer Rating</div>
+      </div>
+
+      <div class="hero-card-main">
+        <div class="parcel-track-label">Live Tracking</div>
+        <div class="parcel-id">UPX-2026-2801</div>
+        <div class="track-steps">
+          <div class="track-step">
+            <div class="step-circle done">✓</div>
+            <div class="step-label">Booked</div>
+          </div>
+          <div class="step-line done"></div>
+          <div class="track-step">
+            <div class="step-circle done">✓</div>
+            <div class="step-label">Picked Up</div>
+          </div>
+          <div class="step-line done"></div>
+          <div class="track-step">
+            <div class="step-circle active">✈</div>
+            <div class="step-label active">In Transit</div>
+          </div>
+          <div class="step-line"></div>
+          <div class="track-step">
+            <div class="step-circle">📦</div>
+            <div class="step-label">Delivered</div>
+          </div>
+        </div>
+        <div class="track-info-row">
+          <div class="track-eta">
+            <div>Estimated Arrival</div>
+            <strong>Tomorrow, 10:00 AM</strong>
+          </div>
+          <div class="track-badge">On Schedule ✓</div>
+        </div>
+
+        <div style="margin-top:1.2rem;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.8rem">
+            <div style="font-size:0.7rem;color:var(--muted);margin-bottom:3px">Origin</div>
+            <div style="font-size:0.88rem;font-weight:500">🇵🇰 Karachi, PK</div>
+          </div>
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.8rem">
+            <div style="font-size:0.7rem;color:var(--muted);margin-bottom:3px">Destination</div>
+            <div style="font-size:0.88rem;font-weight:500">🇦🇪 Dubai, UAE</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item">✈ Air Freight <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">🚢 Sea Freight <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">🚛 Road Cargo <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">📦 Express Courier <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">🌍 180+ Countries <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">⏱ 24/7 Support <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">🔒 Insured Cargo <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">📍 Live GPS Tracking <span class="marquee-sep">◆</span></span>
+    <!-- Duplicate for seamless loop -->
+    <span class="marquee-item">✈ Air Freight <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">🚢 Sea Freight <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">🚛 Road Cargo <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">📦 Express Courier <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">🌍 180+ Countries <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">⏱ 24/7 Support <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">🔒 Insured Cargo <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">📍 Live GPS Tracking <span class="marquee-sep">◆</span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="text-center reveal">
+    <span class="section-tag">What We Offer</span>
+    <h2 class="section-title">Complete Shipping Solutions</h2>
+    <p class="section-sub">Air, Road aur Sea — har taraf se duniya ke kisi bhi corner tak delivery</p>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-item">
+      <div class="service-icon-wrap">✈️</div>
+      <div class="service-name">Air Freight</div>
+      <p class="service-desc">Time-sensitive shipments ke liye fastest air cargo. 24–72 ghante mein international delivery. DHL, FedEx, Emirates SkyCargo network.</p>
+      <span class="service-link">Learn more <span>→</span></span>
+    </div>
+    <div class="service-item">
+      <div class="service-icon-wrap">🚢</div>
+      <div class="service-name">Sea Freight</div>
+      <p class="service-desc">FCL & LCL container shipping at best rates. Karachi Port se Europe, Americas, Asia tak monthly sailings available.</p>
+      <span class="service-link">Learn more <span>→</span></span>
+    </div>
+    <div class="service-item">
+      <div class="service-icon-wrap">🚛</div>
+      <div class="service-name">Road Cargo</div>
+      <p class="service-desc">Pakistan se Afghanistan, Iran, Central Asia tak overland freight. Door-to-door trucking service with real-time tracking.</p>
+      <span class="service-link">Learn more <span>→</span></span>
+    </div>
+    <div class="service-item">
+      <div class="service-icon-wrap">📦</div>
+      <div class="service-name">Express Courier</div>
+      <p class="service-desc">Documents aur small parcels ke liye same-day & next-day delivery. Pakistan ke tamam cities mein coverage.</p>
+      <span class="service-link">Learn more <span>→</span></span>
+    </div>
+    <div class="service-item">
+      <div class="service-icon-wrap">🏭</div>
+      <div class="service-name">Warehousing</div>
+      <p class="service-desc">Karachi, Lahore & Islamabad mein climate-controlled warehouses. Inventory management & last-mile delivery integration.</p>
+      <span class="service-link">Learn more <span>→</span></span>
+    </div>
+    <div class="service-item">
+      <div class="service-icon-wrap">📋</div>
+      <div class="service-name">Customs Clearance</div>
+      <p class="service-desc">Import/Export documentation, customs clearance, duty calculation — sab hamari zimmedari. Hassle-free processing.</p>
+      <span class="service-link">Learn more <span>→</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- TRACK SECTION -->
+<section class="section track-section" id="track">
+  <div class="track-inner">
+    <div class="reveal">
+      <span class="section-tag">Live Tracking</span>
+      <h2 class="section-title">Track Your Parcel Instantly</h2>
+      <p class="section-sub" style="margin-bottom:2rem">Real-time GPS tracking se apne cargo ki har movement dekhen. 180+ countries mein live updates.</p>
+
+      <div class="track-timeline">
+        <div class="timeline-title">Sample Tracking — UPX-2026-KHI-2801</div>
+        <div class="tl-item">
+          <div class="tl-dot done">✓</div>
+          <div class="tl-text">
+            <div class="tl-event">Parcel booked & picked up</div>
+            <div class="tl-time">May 1, 2026 — 09:15 AM · Karachi</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot done">✓</div>
+          <div class="tl-text">
+            <div class="tl-event">Cleared Karachi Customs</div>
+            <div class="tl-time">May 2, 2026 — 02:30 PM · KAHI Airport</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot active">✈</div>
+          <div class="tl-text">
+            <div class="tl-event" style="color:var(--accent)">In transit — Emirates EK-607</div>
+            <div class="tl-time">May 3, 2026 — 11:00 PM · Airborne</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot pending">○</div>
+          <div class="tl-text">
+            <div class="tl-event muted">Arriving Dubai — DXB</div>
+            <div class="tl-time">May 4, 2026 — Est. 06:00 AM</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot pending">○</div>
+          <div class="tl-text">
+            <div class="tl-event muted">Out for delivery</div>
+            <div class="tl-time">May 4, 2026 — Est. 10:00 AM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="track-form-card reveal">
+      <div class="form-title">🔍 Track Your Shipment</div>
+      <div class="form-group">
+        <label>Tracking Number</label>
+        <input type="text" id="trackInput" placeholder="e.g. UPX-2026-KHI-2801" />
+      </div>
+      <div class="form-group">
+        <label>Select Service Type</label>
+        <select>
+          <option>All Services</option>
+          <option>Air Freight</option>
+          <option>Sea Freight</option>
+          <option>Road Cargo</option>
+          <option>Express Courier</option>
+        </select>
+      </div>
+      <button class="track-btn" onclick="handleTrack()">
+        <span>Track Now</span>
+        <span>→</span>
+      </button>
+      <div id="trackResult" style="margin-top:1rem;display:none">
+        <div style="background:rgba(255,107,43,0.08);border:1px solid rgba(255,107,43,0.2);border-radius:var(--radius-sm);padding:1rem;font-size:0.88rem">
+          <div style="color:var(--accent);font-weight:600;margin-bottom:4px">✓ Shipment Found</div>
+          <div style="color:var(--muted)">Status: <span style="color:var(--white)">In Transit — Emirates EK-607</span></div>
+          <div style="color:var(--muted);margin-top:4px">ETA: <span style="color:var(--white)">Tomorrow, 6:00 AM Dubai</span></div>
+        </div>
+      </div>
+
+      <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border)">
+        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.8rem;letter-spacing:0.5px">NEED HELP? CONTACT US</div>
+        <div style="display:flex;gap:10px">
+          <a href="tel:+922134567890" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.6rem;font-size:0.82rem;color:var(--muted);transition:all 0.2s" onmouseover="this.style.borderColor='rgba(240,242,255,0.25)';this.style.color='var(--white)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">
+            📞 Call Us
+          </a>
+          <a href="https://wa.me/923001234567" target="_blank" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.2);border-radius:var(--radius-sm);padding:0.6rem;font-size:0.82rem;color:#25D366;transition:all 0.2s">
+            💬 WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY UPX -->
+<section class="section" id="why">
+  <div class="text-center reveal">
+    <span class="section-tag">Why Choose UPX</span>
+    <h2 class="section-title">Pakistan's Most Trusted Courier</h2>
+    <p class="section-sub">12 saal se zyada experience ke saath hum apne customers ka trust qaim kar rahe hain</p>
+  </div>
+  <div class="why-grid reveal">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <div class="why-title">⚡ Lightning Fast</div>
+      <div class="why-desc">Air cargo 24-48 hrs, domestic same-day delivery available. Speed is our promise.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <div class="why-title">🛡️ 100% Insured</div>
+      <div class="why-desc">Every shipment fully insured. Koi nuqsaan? Hum puri zimmedari lete hain.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <div class="why-title">📍 Real-Time GPS</div>
+      <div class="why-desc">Satellite tracking har parcel ke saath. Mobile app se minute-by-minute updates.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <div class="why-title">💰 Best Rates</div>
+      <div class="why-desc">Market se competitive rates. Bulk discounts available for business customers.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">05</div>
+      <div class="why-title">🕐 24/7 Support</div>
+      <div class="why-desc">Urdu, English & Arabic mein customer support. Call, WhatsApp ya email — hamesha available.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">06</div>
+      <div class="why-title">✅ ISO Certified</div>
+      <div class="why-desc">International quality standards certified. FIATA member, IATA approved freight agent.</div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="section dest-section" id="destinations">
+  <div class="reveal">
+    <span class="section-tag">Global Coverage</span>
+    <h2 class="section-title">180+ Destinations Worldwide</h2>
+    <p class="section-sub">Pakistan se duniya ke kisi bhi corner tak — hamara network har jagah hai</p>
+  </div>
+  <div class="dest-grid reveal" style="margin-top:2rem">
+    <div class="dest-tag dest-popular"><span class="dest-flag">🇦🇪</span> Dubai, UAE</div>
+    <div class="dest-tag dest-popular"><span class="dest-flag">🇸🇦</span> Saudi Arabia</div>
+    <div class="dest-tag dest-popular"><span class="dest-flag">🇬🇧</span> United Kingdom</div>
+    <div class="dest-tag dest-popular"><span class="dest-flag">🇺🇸</span> United States</div>
+    <div class="dest-tag dest-popular"><span class="dest-flag">🇨🇳</span> China</div>
+    <div class="dest-tag"><span class="dest-flag">🇩🇪</span> Germany</div>
+    <div class="dest-tag"><span class="dest-flag">🇨🇦</span> Canada</div>
+    <div class="dest-tag"><span class="dest-flag">🇦🇺</span> Australia</div>
+    <div class="dest-tag"><span class="dest-flag">🇫🇷</span> France</div>
+    <div class="dest-tag"><span class="dest-flag">🇮🇹</span> Italy</div>
+    <div class="dest-tag"><span class="dest-flag">🇳🇱</span> Netherlands</div>
+    <div class="dest-tag"><span class="dest-flag">🇶🇦</span> Qatar</div>
+    <div class="dest-tag"><span class="dest-flag">🇰🇼</span> Kuwait</div>
+    <div class="dest-tag"><span class="dest-flag">🇧🇭</span> Bahrain</div>
+    <div class="dest-tag"><span class="dest-flag">🇴🇲</span> Oman</div>
+    <div class="dest-tag"><span class="dest-flag">🇯🇵</span> Japan</div>
+    <div class="dest-tag"><span class="dest-flag">🇸🇬</span> Singapore</div>
+    <div class="dest-tag"><span class="dest-flag">🇲🇾</span> Malaysia</div>
+    <div class="dest-tag"><span class="dest-flag">🇵🇹</span> Portugal</div>
+    <div class="dest-tag"><span class="dest-flag">🇪🇸</span> Spain</div>
+    <div class="dest-tag"><span class="dest-flag">🇿🇦</span> South Africa</div>
+    <div class="dest-tag"><span class="dest-flag">🇳🇬</span> Nigeria</div>
+    <div class="dest-tag"><span class="dest-flag">🇰🇪</span> Kenya</div>
+    <div class="dest-tag"><span class="dest-flag">🇧🇷</span> Brazil</div>
+    <div class="dest-tag" style="background:rgba(255,107,43,0.06);border-color:rgba(255,107,43,0.15);color:var(--accent)">+ 156 More Countries</div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section" id="reviews">
+  <div class="text-center reveal">
+    <span class="section-tag">Customer Reviews</span>
+    <h2 class="section-title">Hamara Kya Kehna — Customers Bolen</h2>
+    <p class="section-sub">Real customers, real experiences — 4.8★ average rating</p>
+  </div>
+  <div class="reviews-grid reveal">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Karachi se Dubai 2 din mein parcel pahuncha! Tracking excellent tha, har update milta raha. Price bhi competitive. UPX ab meri preferred courier hai."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">AK</div>
+        <div>
+          <div class="reviewer-name">Ahmed Khan</div>
+          <div class="reviewer-city">Karachi → Dubai</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Business ke liye regular shipments karta hoon UK ko. UPX ne kabhi disappoint nahi kiya. Customs clearance bhi bohot smooth hai unka."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">SF</div>
+        <div>
+          <div class="reviewer-name">Sara Farooq</div>
+          <div class="reviewer-city">Lahore → London</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">"Sea freight ke liye bahut affordable rates hain. 3 ton ka cargo US bheja, bilkul safe pahuncha. Staff bohot helpful aur professional hai."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">MR</div>
+        <div>
+          <div class="reviewer-name">M. Rashid</div>
+          <div class="reviewer-city">Karachi → New York</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"WhatsApp pe support best hai. Raat ko message kiya, turant jawab mila. Documents Saudi Arabia 1 din mein — amazing service!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">ZA</div>
+        <div>
+          <div class="reviewer-name">Zainab Ali</div>
+          <div class="reviewer-city">Islamabad → Riyadh</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Fragile items bhejne tha Germany. Packing bhi unhone ki, perfectly safe paucha. Insurance ne bhi peace of mind diya. Highly recommend!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">HS</div>
+        <div>
+          <div class="reviewer-name">Hamid Shah</div>
+          <div class="reviewer-city">Peshawar → Berlin</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Ecommerce business hai mera. UPX se deal hai — bulk shipping rates aur dedicated account manager. Sales double ho gayi international se!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">NB</div>
+        <div>
+          <div class="reviewer-name">Nadia Baig</div>
+          <div class="reviewer-city">Lahore → Canada</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing" style="background:var(--bg2);border-top:1px solid var(--border)">
+  <div class="text-center reveal">
+    <span class="section-tag">Pricing Plans</span>
+    <h2 class="section-title">Simple, Transparent Pricing</h2>
+    <p class="section-sub">Koi hidden charges nahi — jo dikhta hai wohi charge hota hai</p>
+  </div>
+  <div class="pricing-grid reveal">
+    <div class="price-card">
+      <div class="price-plan">Individual</div>
+      <div class="price-desc">Personal parcels ke liye</div>
+      <div class="price-amount">PKR 500 <span>/ kg</span></div>
+      <ul class="price-features">
+        <li>Domestic Delivery</li>
+        <li>Real-time Tracking</li>
+        <li>Basic Insurance</li>
+        <li>Email Support</li>
+        <li>Delivery in 2-5 Days</li>
+      </ul>
+      <button class="price-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+    </div>
+    <div class="price-card featured">
+      <div class="featured-badge">Most Popular</div>
+      <div class="price-plan">Business Express</div>
+      <div class="price-desc">Regular business shipments</div>
+      <div class="price-amount">PKR 350 <span>/ kg</span></div>
+      <ul class="price-features">
+        <li>International + Domestic</li>
+        <li>Priority Handling</li>
+        <li>Full Insurance Coverage</li>
+        <li>24/7 WhatsApp Support</li>
+        <li>Customs Clearance</li>
+        <li>Dedicated Account Manager</li>
+      </ul>
+      <button class="price-btn featured-btn" onclick="window.open('https://wa.me/923001234567','_blank')">WhatsApp to Book</button>
+    </div>
+    <div class="price-card">
+      <div class="price-plan">Enterprise</div>
+      <div class="price-desc">Large volume cargo</div>
+      <div class="price-amount">Custom <span>pricing</span></div>
+      <ul class="price-features">
+        <li>All Services Included</li>
+        <li>Volume Discounts up to 40%</li>
+        <li>Air + Sea + Road</li>
+        <li>Warehousing Included</li>
+        <li>API Integration</li>
+        <li>Monthly Billing</li>
+      </ul>
+      <button class="price-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Sales</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-blob cta-blob1"></div>
+  <div class="cta-blob cta-blob2"></div>
+  <div class="cta-inner reveal">
+    <span class="section-tag">Ready to Ship?</span>
+    <h2 class="cta-title">Apna Parcel Aaj Hi Bhejein</h2>
+    <p class="cta-sub">WhatsApp pe message karen ya call karen — 2 minute mein quote mil jaye ga. Pickup aaj hi possible hai!</p>
+    <div class="cta-actions">
+      <button class="cta-whatsapp" onclick="window.open('https://wa.me/923001234567?text=Hello, I want to send a parcel','_blank')">
+        💬 WhatsApp Now
+      </button>
+      <button class="cta-call" onclick="window.location.href='tel:+922134567890'">
+        📞 +92-21-3456-7890
+      </button>
+    </div>
+    <div style="margin-top:2rem;display:flex;justify-content:center;gap:2rem;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:8px;font-size:0.82rem;color:var(--muted)">
+        <span style="color:var(--accent)">✓</span> Free pickup on orders over 5kg
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:0.82rem;color:var(--muted)">
+        <span style="color:var(--accent)">✓</span> Instant quote in minutes
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:0.82rem;color:var(--muted)">
+        <span style="color:var(--accent)">✓</span> No hidden charges
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="reveal" style="margin-bottom:2.5rem">
+    <span class="section-tag">Get In Touch</span>
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-sub">Quote chahiye? Koi sawaal? Hamari team hamesha haazir hai</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Head Office</div>
+          <div class="contact-value">Block-5, Clifton, Karachi — 75600, Pakistan</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone & WhatsApp</div>
+          <div class="contact-value">+92-21-3456-7890 | +92-300-1234567</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">info@upxdelivery.site</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-label">Working Hours</div>
+          <div class="contact-value">Mon–Sat: 9AM–8PM | Sun: 10AM–4PM</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🏢</div>
+        <div>
+          <div class="contact-label">Branch Offices</div>
+          <div class="contact-value">Lahore · Islamabad · Faisalabad · Peshawar</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-card reveal">
+      <div class="form-title" style="margin-bottom:1.5rem">Send Us a Message</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Ali Khan">
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp</label>
+          <input type="tel" placeholder="+92 300 1234567">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="ali@example.com">
+      </div>
+      <div class="form-group">
+        <label>Service Required</label>
+        <select>
+          <option>Air Freight</option>
+          <option>Sea Freight</option>
+          <option>Road Cargo</option>
+          <option>Express Courier</option>
+          <option>Warehousing</option>
+          <option>Customs Clearance</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message / Details</label>
+        <input type="text" placeholder="Weight, destination, any special requirements...">
+      </div>
+      <button class="submit-btn" onclick="handleSubmit(this)">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="logo-mark">UPX</div>
+        <div class="logo-text">Urgent Parcel <span>Xpress</span></div>
+      </div>
+      <p class="footer-tagline">Pakistan ki sabse trusted courier aur cargo company — 12 saal se worldwide delivery kar rahe hain. Fast, safe, affordable.</p>
+      <div class="footer-social">
+        <div class="social-btn">📘</div>
+        <div class="social-btn">📸</div>
+        <div class="social-btn">🐦</div>
+        <div class="social-btn">💼</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#services">Air Freight</a></li>
+        <li><a href="#services">Sea Freight</a></li>
+        <li><a href="#services">Road Cargo</a></li>
+        <li><a href="#services">Express Courier</a></li>
+        <li><a href="#services">Warehousing</a></li>
+        <li><a href="#services">Customs Clearance</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Popular Routes</div>
+      <ul class="footer-links">
+        <li><a href="#">Karachi → Dubai</a></li>
+        <li><a href="#">Karachi → London</a></li>
+        <li><a href="#">Lahore → Riyadh</a></li>
+        <li><a href="#">Pakistan → USA</a></li>
+        <li><a href="#">Pakistan → China</a></li>
+        <li><a href="#destinations">All Routes →</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About UPX</a></li>
+        <li><a href="#">Our Fleet</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Urgent Parcel Xpress. All rights reserved. | NTN: 1234567-8 | IATA Approved</div>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Refund Policy</a>
+    </div>
+    <div class="made-with">Made with <span>♥</span> in Pakistan 🇵🇰</div>
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script>
+// Navbar scroll effect
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('navbar');
+  nav.classList.toggle('scrolled',window.scrollY>50);
+});
+
+// Mobile menu
+function openMobileMenu(){document.getElementById('mobileMenu').classList.add('open')}
+function closeMobileMenu(){document.getElementById('mobileMenu').classList.remove('open')}
+
+// Counter animation
+function animateCounters(){
+  document.querySelectorAll('[data-target]').forEach(el=>{
+    const target=parseInt(el.dataset.target);
+    const suffix=el.dataset.suffix||'';
+    const format=el.dataset.format;
+    const duration=2000;
+    let start=0;
+    const step=target/(duration/16);
+    const timer=setInterval(()=>{
+      start=Math.min(start+step,target);
+      const val=Math.floor(start);
+      el.textContent=format==='K'?Math.floor(val/1000)+'K'+suffix:val+suffix;
+      if(start>=target)clearInterval(timer);
+    },16);
+  });
+}
+
+// Reveal on scroll
+const revealEls=document.querySelectorAll('.reveal');
+const revealObserver=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('visible'),i*80);
+      revealObserver.unobserve(e.target);
+    }
+  });
+},{threshold:0.1});
+revealEls.forEach(el=>revealObserver.observe(el));
+
+// Trigger counters when hero visible
+const heroObserver=new IntersectionObserver((entries)=>{
+  if(entries[0].isIntersecting){animateCounters();heroObserver.disconnect()}
+},{threshold:0.3});
+heroObserver.observe(document.querySelector('.hero'));
+
+// Track handler
+function handleTrack(){
+  const val=document.getElementById('trackInput').value.trim();
+  const res=document.getElementById('trackResult');
+  if(val.length>3){
+    res.style.display='block';
+    res.scrollIntoView({behavior:'smooth',block:'nearest'});
+  } else {
+    document.getElementById('trackInput').focus();
+    document.getElementById('trackInput').style.borderColor='rgba(255,107,43,0.5)';
+    setTimeout(()=>document.getElementById('trackInput').style.borderColor='',2000);
+  }
+}
+
+// Form submit handler
+function handleSubmit(btn){
+  const orig=btn.textContent;
+  btn.textContent='Sending...';
+  btn.style.opacity='0.7';
+  setTimeout(()=>{
+    btn.textContent='✓ Message Sent!';
+    btn.style.background='#22c55e';
+    btn.style.boxShadow='0 8px 24px rgba(34,197,94,0.35)';
+    setTimeout(()=>{
+      btn.textContent=orig;
+      btn.style.background='';
+      btn.style.boxShadow='';
+      btn.style.opacity='';
+    },3000);
+  },1500);
+}
+
+// Smooth scroll for all nav links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth'})}
+  });
+});
+</script>
+</body>
+</html>
